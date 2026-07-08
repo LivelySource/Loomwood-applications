@@ -505,14 +505,27 @@ h1 em {
   background: var(--green-dark);
 }
 
+.not-found-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.not-found-page main {
+  flex: 1;
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
 .error-hero {
   width: min(920px, calc(100% - 40px));
-  min-height: calc(100vh - 210px);
   margin: 0 auto;
-  padding: 54px 20px 90px;
+  padding: 48px 20px 78px;
   display: grid;
   justify-items: center;
   align-content: center;
+  justify-content: center;
   text-align: center;
   color: var(--paper);
   text-shadow: 0 3px 18px rgba(0, 0, 0, .9);
@@ -848,8 +861,7 @@ footer {
 
   .error-hero {
     width: calc(100% - 28px);
-    min-height: calc(100vh - 245px);
-    padding: 38px 8px 70px;
+    padding: 34px 8px 58px;
   }
 
   .error-actions {

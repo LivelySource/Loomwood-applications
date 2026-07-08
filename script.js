@@ -12,8 +12,6 @@ document.querySelectorAll("[data-destination]").forEach((card) => {
 
   if (destination && destination !== "#") {
     card.href = destination;
-    card.target = "_blank";
-    card.rel = "noopener noreferrer";
     return;
   }
 

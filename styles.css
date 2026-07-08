@@ -238,13 +238,116 @@ h1 em {
   border: 0;
 }
 
+.portal-showcase {
+  position: relative;
+  width: min(1060px, calc(100vw - 52px));
+  min-height: clamp(280px, 39vw, 430px);
+  margin: -10px auto 0;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.portal-aura {
+  position: absolute;
+  width: min(610px, 76vw);
+  aspect-ratio: 1.55;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(255, 225, 160, .34) 0 14%, transparent 46%),
+    radial-gradient(circle, rgba(82, 122, 69, .54) 0 24%, transparent 64%),
+    conic-gradient(from 12deg, rgba(255, 209, 110, .12), rgba(91, 145, 163, .22), rgba(82, 122, 69, .32), rgba(255, 209, 110, .12));
+  filter: blur(8px);
+  opacity: .95;
+  transform: translateY(8px);
+  animation: portal-pulse 4.8s ease-in-out infinite;
+  z-index: -2;
+}
+
 .hero-logo {
   display: block;
   width: min(700px, 92vw);
   height: auto;
-  margin: -10px auto 0;
   filter: drop-shadow(0 14px 12px rgba(21, 33, 23, .24));
   animation: logo-arrive .7s ease-out both;
+  z-index: 2;
+}
+
+.portal-icons {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.mode-icon {
+  --glow: rgba(255, 225, 160, .7);
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: clamp(62px, 8vw, 88px);
+  padding: 0;
+  color: var(--paper);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, .92);
+  transform: translate3d(0, 0, 0);
+  animation: mode-bounce 4.6s ease-in-out var(--delay) infinite;
+}
+
+.mode-icon::before {
+  content: "";
+  position: absolute;
+  inset: 6px 7px 20px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow), transparent 64%);
+  opacity: .48;
+  filter: blur(12px);
+  animation: icon-glow 2.6s ease-in-out var(--delay) infinite;
+}
+
+.mode-icon img {
+  display: block;
+  width: clamp(48px, 6.6vw, 74px);
+  height: auto;
+  filter:
+    drop-shadow(0 10px 12px rgba(0, 0, 0, .42))
+    drop-shadow(0 0 13px var(--glow));
+}
+
+.mode-icon b {
+  font: 900 clamp(.62rem, 1.15vw, .78rem)/1 "Courier New", monospace;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.mode-icon.creative {
+  --glow: rgba(255, 209, 110, .72);
+  top: 4%;
+  left: clamp(10px, 3vw, 54px);
+}
+
+.mode-icon.survival {
+  --glow: rgba(143, 202, 112, .7);
+  top: 5%;
+  right: clamp(10px, 3vw, 54px);
+}
+
+.mode-icon.pvp {
+  --glow: rgba(255, 111, 90, .64);
+  bottom: 7%;
+  left: clamp(28px, 8vw, 128px);
+  animation-duration: 4.1s;
+}
+
+.mode-icon.skyblock {
+  --glow: rgba(128, 211, 236, .7);
+  bottom: 7%;
+  right: clamp(28px, 8vw, 128px);
+  animation-duration: 5s;
 }
 
 .intro {
@@ -370,6 +473,111 @@ h1 em {
   transform: scale(.8);
 }
 
+.portal-button {
+  display: inline-block;
+  padding: 12px 18px;
+  border: 2px solid rgba(255, 250, 240, .4);
+  background: rgba(15, 25, 17, .68);
+  color: #fffaf0;
+  text-decoration: none;
+  font: 800 .73rem/1 "Courier New", monospace;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  backdrop-filter: blur(9px);
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.portal-button:hover {
+  transform: translateY(-2px);
+  background: #29482d;
+  box-shadow: 3px 3px 0 #dc9f3e;
+}
+
+.portal-button.primary {
+  color: var(--ink);
+  background: var(--paper);
+  border-color: var(--paper);
+}
+
+.portal-button.primary:hover,
+.portal-button.primary:focus-visible {
+  color: var(--paper);
+  background: var(--green-dark);
+}
+
+.error-hero {
+  width: min(920px, calc(100% - 40px));
+  min-height: calc(100vh - 210px);
+  margin: 0 auto;
+  padding: 54px 20px 90px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  color: var(--paper);
+  text-shadow: 0 3px 18px rgba(0, 0, 0, .9);
+}
+
+.error-logo {
+  display: block;
+  width: min(440px, 86vw);
+  height: auto;
+  margin: 0 auto 6px;
+  filter: drop-shadow(0 14px 12px rgba(0, 0, 0, .32));
+  animation: logo-arrive .7s ease-out both;
+}
+
+.error-code {
+  position: relative;
+  margin: -4px 0 8px;
+  color: #ffe1a0;
+  font: 900 clamp(5rem, 18vw, 11rem)/.8 Impact, "Arial Black", sans-serif;
+  letter-spacing: 2px;
+  text-shadow:
+    4px 4px 0 rgba(41, 72, 45, .75),
+    0 0 35px rgba(255, 209, 110, .34),
+    0 16px 30px rgba(0, 0, 0, .48);
+}
+
+.error-code::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -12px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .38);
+  filter: blur(12px);
+  z-index: -1;
+}
+
+.error-hero h1 {
+  margin: 0;
+  font: 900 clamp(2.2rem, 6vw, 4.5rem)/.9 Impact, "Arial Black", sans-serif;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  text-shadow:
+    3px 3px 0 rgba(82, 122, 69, .8),
+    0 10px 28px rgba(0, 0, 0, .55);
+}
+
+.error-copy {
+  width: min(620px, 100%);
+  margin: 20px auto 28px;
+  padding: 10px 16px;
+  border-radius: 4px;
+  background: rgba(12, 21, 14, .42);
+  backdrop-filter: blur(5px);
+  font: 500 1.08rem/1.7 Georgia, serif;
+}
+
+.error-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
 .card-type {
   margin-bottom: 7px;
   color: #ffe1a0;
@@ -494,6 +702,34 @@ footer {
   }
 }
 
+@keyframes portal-pulse {
+  0%, 100% {
+    opacity: .8;
+    transform: translateY(8px) scale(.96);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(8px) scale(1.04);
+  }
+}
+
+@keyframes mode-bounce {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-1.5deg);
+  }
+  35% {
+    transform: translate3d(8px, -15px, 0) rotate(2deg);
+  }
+  70% {
+    transform: translate3d(-7px, 7px, 0) rotate(-.5deg);
+  }
+}
+
+@keyframes icon-glow {
+  0%, 100% { opacity: .42; transform: scale(.9); }
+  50% { opacity: .8; transform: scale(1.08); }
+}
+
 @keyframes particle-drift {
   0% {
     opacity: 0;
@@ -546,10 +782,44 @@ footer {
 
   .hero {
     padding-top: 70px;
+    padding-bottom: 88px;
+  }
+
+  .portal-showcase {
+    width: min(520px, 100%);
+    min-height: 360px;
   }
 
   .hero-logo {
-    width: min(530px, 100%);
+    width: min(340px, 80%);
+  }
+
+  .mode-icon {
+    width: 62px;
+  }
+
+  .mode-icon img {
+    width: 52px;
+  }
+
+  .mode-icon.creative {
+    top: 5%;
+    left: 0;
+  }
+
+  .mode-icon.survival {
+    top: 5%;
+    right: 0;
+  }
+
+  .mode-icon.pvp {
+    bottom: 4%;
+    left: 6%;
+  }
+
+  .mode-icon.skyblock {
+    bottom: 4%;
+    right: 6%;
   }
 
   .paths {
@@ -575,6 +845,20 @@ footer {
   footer {
     flex-direction: column;
   }
+
+  .error-hero {
+    width: calc(100% - 28px);
+    min-height: calc(100vh - 245px);
+    padding: 38px 8px 70px;
+  }
+
+  .error-actions {
+    width: min(280px, 100%);
+  }
+
+  .error-actions .portal-button {
+    width: 100%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -592,5 +876,10 @@ footer {
 
   .particles {
     display: none;
+  }
+
+  .portal-aura,
+  .mode-icon {
+    animation: none;
   }
 }

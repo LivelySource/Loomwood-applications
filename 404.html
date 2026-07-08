@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Loomwood page you were looking for could not be found.">
+  <title>Page Not Found | Loomwood</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512x512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="not-found-page">
+  <div class="scene" aria-hidden="true">
+    <div class="scene-image"></div>
+    <div class="scene-shade"></div>
+    <div class="particles"></div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand discord-link" href="https://discord.loomwood.org" target="_blank" rel="noopener noreferrer" aria-label="Join the Loomwood Discord server">
+      <svg class="discord-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M19.5 5.3A17.6 17.6 0 0 0 15.4 4l-.5 1a15 15 0 0 0-5.8 0l-.5-1a17.7 17.7 0 0 0-4.1 1.3C1.9 9.1 1.2 12.8 1.6 16.4A17 17 0 0 0 6.7 19l1.2-1.7a11 11 0 0 1-1.9-.9l.5-.4a12.5 12.5 0 0 0 11 0l.5.4c-.6.4-1.2.7-1.9.9l1.2 1.7a17 17 0 0 0 5.1-2.6c.5-4.2-.8-7.8-2.9-11.1ZM8.3 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm7.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/>
+      </svg>
+      <span>JOIN OUR DISCORD</span>
+    </a>
+    <button class="copy-ip" type="button" data-server-ip="play.loomwood.org">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span class="copy-label">PLAY.LOOMWOOD.ORG</span>
+      <span class="copy-hint">COPY IP</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="error-hero" aria-labelledby="not-found-title">
+      <p class="eyebrow"><span></span> LOST IN THE WOODS <span></span></p>
+      <img
+        class="error-logo"
+        src="assets/loomwood-logo.png"
+        alt="Loomwood"
+        width="500"
+        height="209"
+      >
+      <div class="error-code" aria-hidden="true">404</div>
+      <h1 id="not-found-title">Page Not Found</h1>
+      <p class="error-copy">
+        This path does not lead anywhere yet. Head back home, copy the server IP,
+        or join the Discord and we will get you pointed the right way.
+      </p>
+      <div class="error-actions">
+        <a class="portal-button primary" href="/">Return Home</a>
+        <a class="portal-button" href="https://discord.loomwood.org" target="_blank" rel="noopener noreferrer">Join Discord</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; <span id="year"></span> LOOMWOOD</span>
+    <span class="footer-motto">BUILD TOGETHER. GROW TOGETHER.</span>
+  </footer>
+</body>
+</html>

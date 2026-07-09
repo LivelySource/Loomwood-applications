@@ -277,7 +277,6 @@ h1 em {
   position: absolute;
   inset: 0;
   z-index: 3;
-  pointer-events: none;
 }
 
 .mode-icon {
@@ -291,10 +290,16 @@ h1 em {
   color: var(--paper);
   background: transparent;
   border: 0;
+  cursor: pointer;
   box-shadow: none;
+  appearance: none;
   text-shadow: 0 3px 10px rgba(0, 0, 0, .92);
   transform: translate3d(0, 0, 0);
   animation: mode-bounce 4.6s ease-in-out var(--delay) infinite;
+  transition:
+    filter .22s ease,
+    scale .22s ease;
+  touch-action: manipulation;
 }
 
 .mode-icon::before {
@@ -307,6 +312,10 @@ h1 em {
   opacity: .48;
   filter: blur(12px);
   animation: icon-glow 2.6s ease-in-out var(--delay) infinite;
+  transition:
+    inset .22s ease,
+    opacity .22s ease,
+    filter .22s ease;
 }
 
 .mode-icon img {
@@ -322,6 +331,45 @@ h1 em {
   font: 900 clamp(.62rem, 1.15vw, .78rem)/1 "Courier New", monospace;
   letter-spacing: 1.2px;
   text-transform: uppercase;
+}
+
+.mode-icon:hover,
+.mode-icon:focus-visible,
+.mode-icon.is-active {
+  filter: brightness(1.12) saturate(1.18);
+  scale: 1.16;
+}
+
+.mode-icon:hover::before,
+.mode-icon:focus-visible::before,
+.mode-icon.is-active::before {
+  inset: -8px -7px 8px;
+  opacity: .86;
+  filter: blur(16px);
+}
+
+.mode-icon:focus-visible {
+  outline: 2px solid rgba(255, 225, 160, .95);
+  outline-offset: 8px;
+}
+
+.mode-icon.is-active img {
+  animation: icon-pop .48s cubic-bezier(.2, 1.8, .35, 1) both;
+}
+
+.portal-spark {
+  position: fixed;
+  left: var(--spark-x);
+  top: var(--spark-y);
+  z-index: 20;
+  width: var(--spark-size);
+  height: var(--spark-size);
+  border-radius: 50%;
+  pointer-events: none;
+  background: var(--spark-color, #ffe1a0);
+  box-shadow: 0 0 12px var(--spark-color, #ffe1a0);
+  transform: translate(-50%, -50%);
+  animation: spark-burst .72s ease-out forwards;
 }
 
 .mode-icon.creative {
@@ -358,6 +406,14 @@ h1 em {
   background: rgba(12, 21, 14, .42);
   backdrop-filter: blur(5px);
   font: 500 1.08rem/1.7 Georgia, serif;
+  transition:
+    color .2s ease,
+    box-shadow .2s ease;
+}
+
+.intro.is-mode-message {
+  color: #fff3cc;
+  box-shadow: 0 0 24px rgba(255, 209, 110, .16);
 }
 
 .scroll-cue {
@@ -743,6 +799,25 @@ footer {
   50% { opacity: .8; transform: scale(1.08); }
 }
 
+@keyframes icon-pop {
+  0% { transform: translateY(0) rotate(0) scale(1); }
+  45% { transform: translateY(-12px) rotate(-5deg) scale(1.2); }
+  100% { transform: translateY(0) rotate(0) scale(1); }
+}
+
+@keyframes spark-burst {
+  0% {
+    opacity: .95;
+    transform: translate(-50%, -50%) scale(.7);
+  }
+  100% {
+    opacity: 0;
+    transform:
+      translate(calc(-50% + var(--spark-dx)), calc(-50% + var(--spark-dy)))
+      scale(.12);
+  }
+}
+
 @keyframes particle-drift {
   0% {
     opacity: 0;
@@ -893,5 +968,9 @@ footer {
   .portal-aura,
   .mode-icon {
     animation: none;
+  }
+
+  .portal-spark {
+    display: none;
   }
 }

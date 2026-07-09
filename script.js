@@ -52,6 +52,59 @@ if (year) year.textContent = new Date().getFullYear();
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const sceneImage = document.querySelector(".scene-image");
 const particleField = document.querySelector(".particles");
+const modeIcons = document.querySelectorAll(".mode-icon");
+const intro = document.querySelector(".intro");
+let modeMessageTimer;
+
+function restoreIntroMessage() {
+  if (!intro) return;
+  intro.textContent = intro.dataset.defaultText;
+  intro.classList.remove("is-mode-message");
+}
+
+function createPortalSparks(source, color) {
+  if (reducedMotion.matches) return;
+
+  const rect = source.getBoundingClientRect();
+  const originX = rect.left + rect.width / 2;
+  const originY = rect.top + rect.height / 2;
+
+  for (let index = 0; index < 14; index += 1) {
+    const spark = document.createElement("span");
+    const angle = (Math.PI * 2 * index) / 14 + Math.random() * 0.38;
+    const distance = 36 + Math.random() * 54;
+
+    spark.className = "portal-spark";
+    spark.style.setProperty("--spark-x", `${originX}px`);
+    spark.style.setProperty("--spark-y", `${originY}px`);
+    spark.style.setProperty("--spark-dx", `${Math.cos(angle) * distance}px`);
+    spark.style.setProperty("--spark-dy", `${Math.sin(angle) * distance}px`);
+    spark.style.setProperty("--spark-size", `${3 + Math.random() * 5}px`);
+    spark.style.setProperty("--spark-color", color);
+    document.body.appendChild(spark);
+
+    spark.addEventListener("animationend", () => spark.remove(), { once: true });
+  }
+}
+
+modeIcons.forEach((icon) => {
+  icon.addEventListener("click", () => {
+    const glow = getComputedStyle(icon).getPropertyValue("--glow").trim() || "#ffe1a0";
+
+    modeIcons.forEach((modeIcon) => modeIcon.classList.remove("is-active"));
+    icon.classList.add("is-active");
+    window.setTimeout(() => icon.classList.remove("is-active"), 700);
+
+    if (intro) {
+      window.clearTimeout(modeMessageTimer);
+      intro.textContent = icon.dataset.modeMessage;
+      intro.classList.add("is-mode-message");
+      modeMessageTimer = window.setTimeout(restoreIntroMessage, 3200);
+    }
+
+    createPortalSparks(icon, glow);
+  });
+});
 
 function createParticles() {
   if (reducedMotion.matches || !particleField) return;

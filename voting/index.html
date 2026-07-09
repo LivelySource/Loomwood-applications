@@ -116,6 +116,23 @@
       flex-grow: 1;
     }
 
+    .vote-delay {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 28px;
+      margin-bottom: 20px;
+      padding: 6px 12px;
+      color: #ffe1a0;
+      background: rgba(220, 159, 62, 0.12);
+      border: 1px solid rgba(220, 159, 62, 0.32);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+    }
+
     .vote-button {
       display: inline-flex;
       align-items: center;
@@ -132,10 +149,22 @@
       text-decoration: none;
     }
 
+    .vote-button[aria-disabled="true"] {
+      cursor: not-allowed;
+      opacity: .58;
+      background: rgba(255, 250, 240, 0.16);
+    }
+
     .vote-button:hover {
       transform: translateY(-2px);
       box-shadow: 0 8px 16px rgba(82, 122, 69, 0.3);
     }
+
+    .vote-button[aria-disabled="true"]:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
 
     .vote-button:active {
       transform: translateY(0);
@@ -171,95 +200,64 @@
       </p>
     </section>
 
-    <section class="voting-grid">
-      <!-- Placeholder voting cards (1-10) -->
+    <section class="voting-grid" aria-label="Loomwood voting sites">
       <div class="voting-card">
-        <div class="voting-logo">Logo 1</div>
-        <div class="voting-name">Voting Site 1</div>
-        <p class="voting-description">Support Loomwood on this listing site.</p>
-        <a class="vote-button" href="#">
+        <div class="voting-logo">MS</div>
+        <div class="voting-name">MinecraftServers.org</div>
+        <p class="voting-description">Support Loomwood on MinecraftServers.org.</p>
+        <span class="vote-delay">Vote every 22h</span>
+        <a class="vote-button" href="https://minecraftservers.org/vote/689024" target="_blank" rel="noopener noreferrer">
           VOTE NOW <span aria-hidden="true">→</span>
         </a>
       </div>
 
       <div class="voting-card">
-        <div class="voting-logo">Logo 2</div>
-        <div class="voting-name">Voting Site 2</div>
-        <p class="voting-description">Help us climb the rankings here.</p>
-        <a class="vote-button" href="#">
+        <div class="voting-logo">MSL</div>
+        <div class="voting-name">minecraft-server-list.org</div>
+        <p class="voting-description">Help Loomwood climb the rankings on minecraft-server-list.org.</p>
+        <span class="vote-delay">Vote every 20h</span>
+        <a class="vote-button" href="https://minecraft-server-list.com/server/521122/vote/" target="_blank" rel="noopener noreferrer">
           VOTE NOW <span aria-hidden="true">→</span>
         </a>
       </div>
 
       <div class="voting-card">
-        <div class="voting-logo">Logo 3</div>
-        <div class="voting-name">Voting Site 3</div>
-        <p class="voting-description">Cast your vote for Loomwood.</p>
-        <a class="vote-button" href="#">
+        <div class="voting-logo">MP</div>
+        <div class="voting-name">Minecraft-MP.com</div>
+        <p class="voting-description">Cast your vote for Loomwood on Minecraft-MP.com.</p>
+        <span class="vote-delay">Vote every 2h</span>
+        <a class="vote-button" href="https://minecraft-mp.com/server/359614/vote/" target="_blank" rel="noopener noreferrer">
           VOTE NOW <span aria-hidden="true">→</span>
         </a>
       </div>
 
       <div class="voting-card">
-        <div class="voting-logo">Logo 4</div>
-        <div class="voting-name">Voting Site 4</div>
-        <p class="voting-description">Vote to support our community.</p>
-        <a class="vote-button" href="#">
+        <div class="voting-logo">TOP</div>
+        <div class="voting-name">top-mc-servers.net</div>
+        <p class="voting-description">Vote to support Loomwood on top-mc-servers.net.</p>
+        <span class="vote-delay">Vote every 24h</span>
+        <a class="vote-button" href="https://top-mc-servers.net/server/752" target="_blank" rel="noopener noreferrer">
           VOTE NOW <span aria-hidden="true">→</span>
         </a>
       </div>
 
       <div class="voting-card">
-        <div class="voting-logo">Logo 5</div>
-        <div class="voting-name">Voting Site 5</div>
-        <p class="voting-description">One click to make an impact.</p>
-        <a class="vote-button" href="#">
+        <div class="voting-logo">MC</div>
+        <div class="voting-name">mc-server-list.com</div>
+        <p class="voting-description">Visit mc-server-list.com and vote for Loomwood.</p>
+        <span class="vote-delay">Vote every 24h</span>
+        <a class="vote-button" href="https://mc-server-list.com" target="_blank" rel="noopener noreferrer">
           VOTE NOW <span aria-hidden="true">→</span>
         </a>
       </div>
 
       <div class="voting-card">
-        <div class="voting-logo">Logo 6</div>
-        <div class="voting-name">Voting Site 6</div>
-        <p class="voting-description">Help Loomwood shine here.</p>
-        <a class="vote-button" href="#">
-          VOTE NOW <span aria-hidden="true">→</span>
-        </a>
-      </div>
-
-      <div class="voting-card">
-        <div class="voting-logo">Logo 7</div>
-        <div class="voting-name">Voting Site 7</div>
-        <p class="voting-description">Your support matters to us.</p>
-        <a class="vote-button" href="#">
-          VOTE NOW <span aria-hidden="true">→</span>
-        </a>
-      </div>
-
-      <div class="voting-card">
-        <div class="voting-logo">Logo 8</div>
-        <div class="voting-name">Voting Site 8</div>
-        <p class="voting-description">Vote to help us grow.</p>
-        <a class="vote-button" href="#">
-          VOTE NOW <span aria-hidden="true">→</span>
-        </a>
-      </div>
-
-      <div class="voting-card">
-        <div class="voting-logo">Logo 9</div>
-        <div class="voting-name">Voting Site 9</div>
-        <p class="voting-description">Support Loomwood today.</p>
-        <a class="vote-button" href="#">
-          VOTE NOW <span aria-hidden="true">→</span>
-        </a>
-      </div>
-
-      <div class="voting-card">
-        <div class="voting-logo">Logo 10</div>
-        <div class="voting-name">Voting Site 10</div>
-        <p class="voting-description">Every vote counts!</p>
-        <a class="vote-button" href="#">
-          VOTE NOW <span aria-hidden="true">→</span>
+        <div class="voting-logo">MC</div>
+        <div class="voting-name">MC Server List</div>
+        <p class="voting-description">This voting site is listed, but its vote URL still needs to be added.</p>
+        <span class="vote-delay">Vote every 24h</span>
+        <a class="vote-button" href="#" aria-disabled="true" aria-label="MC Server List link coming soon">
+          LINK COMING SOON
         </a>
       </div>
     </section>
@@ -271,3 +269,4 @@
   </footer>
 </body>
 </html>
+

@@ -56,6 +56,50 @@ const modeIcons = document.querySelectorAll(".mode-icon");
 const intro = document.querySelector(".intro");
 let modeMessageTimer;
 
+function hasPlayedPageTransition() {
+  try {
+    return sessionStorage.getItem("loomwood-transition-played") === "true";
+  } catch {
+    return false;
+  }
+}
+
+function markPageTransitionPlayed() {
+  try {
+    sessionStorage.setItem("loomwood-transition-played", "true");
+  } catch {
+    // The transition can still play if storage is unavailable.
+  }
+}
+
+function runPageTransition() {
+  if (reducedMotion.matches || hasPlayedPageTransition()) return;
+
+  const transition = document.createElement("div");
+  const title = document.createElement("span");
+
+  transition.className = "page-transition";
+  transition.setAttribute("aria-hidden", "true");
+  title.className = "page-transition__title";
+  title.textContent = "LOOMWOOD";
+  transition.appendChild(title);
+
+  document.body.classList.add("page-is-entering");
+  document.body.prepend(transition);
+  markPageTransitionPlayed();
+
+  transition.addEventListener("animationend", (event) => {
+    if (event.animationName !== "transition-fade") return;
+    transition.remove();
+    document.body.classList.remove("page-is-entering");
+  }, { once: true });
+
+  window.setTimeout(() => {
+    transition.remove();
+    document.body.classList.remove("page-is-entering");
+  }, 1800);
+}
+
 function restoreIntroMessage() {
   if (!intro) return;
   intro.textContent = intro.dataset.defaultText;
@@ -146,4 +190,5 @@ window.addEventListener("scroll", () => {
   scrollFrame = window.requestAnimationFrame(updateScene);
 }, { passive: true });
 
+runPageTransition();
 createParticles();

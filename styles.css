@@ -39,6 +39,55 @@ body::before {
   background-size: 5px 5px;
 }
 
+.page-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at center, rgba(255, 225, 160, .32) 0 9%, rgba(82, 122, 69, .28) 10% 23%, transparent 45%),
+    radial-gradient(circle at center, rgba(16, 31, 19, .72) 0 30%, rgba(8, 13, 9, .96) 72%),
+    #101a12;
+  animation: transition-fade 1.35s cubic-bezier(.76, 0, .24, 1) .15s forwards;
+}
+
+.page-transition::before {
+  content: "";
+  position: absolute;
+  width: min(360px, 72vw);
+  aspect-ratio: 1;
+  border: 2px solid rgba(255, 225, 160, .54);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(255, 225, 160, .34), transparent 42%),
+    conic-gradient(from 0deg, rgba(220, 159, 62, .18), rgba(91, 145, 163, .32), rgba(82, 122, 69, .44), rgba(220, 159, 62, .18));
+  box-shadow:
+    0 0 44px rgba(220, 159, 62, .26),
+    inset 0 0 36px rgba(255, 225, 160, .18);
+  filter: blur(.2px);
+  animation: portal-open 1.2s cubic-bezier(.2, .9, .26, 1) forwards;
+}
+
+.page-transition__title {
+  position: relative;
+  color: var(--paper);
+  text-shadow:
+    0 0 20px rgba(255, 225, 160, .58),
+    4px 4px 0 rgba(21, 33, 23, .8);
+  font: 900 clamp(2.4rem, 8vw, 6rem)/.9 Impact, "Arial Black", sans-serif;
+  letter-spacing: .08em;
+  animation: transition-title .9s ease-out forwards;
+}
+
+body.page-is-entering .site-header,
+body.page-is-entering main,
+body.page-is-entering footer {
+  animation: page-content-arrive .85s ease-out .25s both;
+}
+
 .portal-button {
   display: inline-block;
   padding: 12px 18px;
@@ -799,6 +848,64 @@ footer {
   50% { opacity: .8; transform: scale(1.08); }
 }
 
+@keyframes transition-fade {
+  0% {
+    opacity: 1;
+    clip-path: circle(150% at 50% 50%);
+  }
+  72% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    clip-path: circle(0% at 50% 50%);
+    visibility: hidden;
+  }
+}
+
+@keyframes portal-open {
+  0% {
+    opacity: 0;
+    transform: scale(.34) rotate(-18deg);
+  }
+  52% {
+    opacity: 1;
+    transform: scale(1.05) rotate(10deg);
+  }
+  100% {
+    opacity: .75;
+    transform: scale(1.65) rotate(34deg);
+  }
+}
+
+@keyframes transition-title {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(.92);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px) scale(1.04);
+  }
+}
+
+@keyframes page-content-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
 @keyframes icon-pop {
   0% { transform: translateY(0) rotate(0) scale(1); }
   45% { transform: translateY(-12px) rotate(-5deg) scale(1.2); }
@@ -963,6 +1070,16 @@ footer {
 
   .particles {
     display: none;
+  }
+
+  .page-transition {
+    display: none;
+  }
+
+  body.page-is-entering .site-header,
+  body.page-is-entering main,
+  body.page-is-entering footer {
+    animation: none;
   }
 
   .portal-aura,
